@@ -134,11 +134,21 @@ final class VolcanicEmberPlugin implements LifecycleInterface, ThemeSourceInterf
                     // keeping the warm hue and the ramp's hierarchy order —
                     // one series on a single ground, --bg, printed %.2f as
                     // the law source does: text 16.33 > muted 9.04 >
-                    // subtle 6.06 > faint 2.39 (each term's ratio also
+                    // subtle 6.06 > faint 5.15 (each term's ratio also
                     // holds its rank on every deeper ground the ui paints).
                     // Pinned in tests/TokenContrastTest.php.
                     '--text-subtle' => '#9d8987',
-                    '--text-faint' => '#5a4a48',
+                    // Faint ink is AA-bound (>= 4.5:1) on the grounds the
+                    // ui paints it onto: hint copy on --bg/--surface,
+                    // ::placeholder ink on --surface-2 and the modal input
+                    // ground (--surface composited at 80 percent over
+                    // --surface-2). The old #5a4a48 sat at 2.39 on --bg as
+                    // a decorative tier; #917d78 clears AA on every painted
+                    // ground (5.15 bg / 4.89 surface / 4.57 surface-2 /
+                    // 4.83 modal composite) and stays strictly below
+                    // --text-subtle. Pinned in tests/TokenContrastTest.php
+                    // [S-themes-01].
+                    '--text-faint' => '#917d78',
                     '--text-on-accent' => '#0a0605',
 
                     // Borders — subtle warm browns

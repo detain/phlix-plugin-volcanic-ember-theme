@@ -46,8 +46,9 @@ use RuntimeException;
  * fifth law was missing; porting it measured `--accent-active` #e54f2e at
  * 4.23:1 on --surface-3, below AA. Per the owner ruling (lift, not exclude)
  * the hex was lifted in the same commit as the law, so the suite stayed
- * green; no ink in the set is carved out. `--text-faint` is excluded exactly
- * as in the family reference — the disabled/decorative tier, not body text.
+ * green; no ink in the set is carved out. `--text-faint` is AA-bound on
+ * the grounds the ui paints it onto and is asserted in its own laws
+ * below [S-themes-01].
  *
  * Grounds are the four opaque elevation hexes. `--surface-glass` and
  * `--surface-glass-strong` are translucent rgba and are not grounds here,
@@ -163,9 +164,9 @@ final class TokenContrastTest extends TestCase
     {
         // Completes the contrast law beyond the role-swap trio: every ink the
         // theme itself ships must clear AA text on every ground it is painted
-        // on (asserted as math rather than transcribed ratios). --text-faint is
-        // deliberately NOT in the set: it is the disabled/decorative tier by
-        // design (~1.9:1 on black in the midnight base), not a body-text role.
+        // on (asserted as math rather than transcribed ratios). --text-faint's
+        // own AA law lives in the dedicated faint tests below: it is hint
+        // and placeholder ink the ui paints, not a decorative tier.
         $tokens = $this->tokens();
 
         foreach (['--text', '--text-muted', '--accent', '--accent-hover', '--accent-active'] as $inkKey) {
@@ -187,6 +188,76 @@ final class TokenContrastTest extends TestCase
                 );
             }
         }
+    }
+
+    #[Test]
+    public function testTextFaintMeetsAaOnTheAuthPageAndCardGrounds(): void
+    {
+        // [S-themes-01] The ui paints --text-faint as visible hint/divider
+        // copy on the auth pages (phlix-ui LoginForm, SignupForm) and it is
+        // the footnote tier elsewhere - WCAG 1.4.3 has no decorative
+        // carve-out for ink that renders readable text. Bind AA on the two
+        // card/page grounds and keep the rung strictly dimmer than
+        // --text-subtle on every opaque ground (ramp order).
+        $tokens = $this->tokens();
+        $ink = $tokens['--text-faint'];
+        $subtle = $tokens['--text-subtle'];
+
+        foreach (['--bg', '--surface'] as $name) {
+            $ground = $tokens[$name];
+            $ratio = $this->contrastRatio($ink, $ground);
+            $this->assertGreaterThanOrEqual(
+                self::AA_TEXT_RATIO,
+                $ratio,
+                sprintf(
+                    '--text-faint %s on %s (%s) is %.2f:1 - below the 4.5:1 AA floor',
+                    $ink,
+                    $name,
+                    $ground,
+                    $ratio
+                )
+            );
+        }
+
+        foreach ($this->grounds() as $name => $ground) {
+            $this->assertGreaterThan(
+                $this->contrastRatio($ink, $ground),
+                $this->contrastRatio($subtle, $ground),
+                sprintf(
+                    '--text-faint must stay dimmer than --text-subtle on %s (ramp order)',
+                    $name
+                )
+            );
+        }
+    }
+
+    #[Test]
+    public function testTextFaintMeetsAaAsPlaceholderInkOnTheSurface2OverlayPanels(): void
+    {
+        // [S-themes-01] Placeholder ink on the overlay panels: the command
+        // palette binds --text-faint on --surface-2, and the sync-play
+        // modal inputs bind it on --surface composited at 80 percent over
+        // --surface-2. WCAG 1.4.3 grants placeholder text no exemption.
+        $tokens = $this->tokens();
+        $ink = $this->parseHex($tokens['--text-faint']);
+        $surface2 = $this->parseHex($tokens['--surface-2']);
+
+        $this->assertGreaterThanOrEqual(
+            self::AA_TEXT_RATIO,
+            $this->contrastRatioRgb($ink, $surface2),
+            '--text-faint on --surface-2 is below the 4.5:1 AA floor'
+        );
+
+        $surface = $this->parseHex($tokens['--surface']);
+        $modalGround = $this->compositeOver(
+            [$surface[0], $surface[1], $surface[2], 0.8],
+            $surface2
+        );
+        $this->assertGreaterThanOrEqual(
+            self::AA_TEXT_RATIO,
+            $this->contrastRatioRgb($ink, $modalGround),
+            '--text-faint on the modal input ground is below the 4.5:1 AA floor'
+        );
     }
 
     #[Test]
