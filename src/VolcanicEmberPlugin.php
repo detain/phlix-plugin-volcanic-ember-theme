@@ -139,15 +139,23 @@ final class VolcanicEmberPlugin implements LifecycleInterface, ThemeSourceInterf
                     // Pinned in tests/TokenContrastTest.php.
                     '--text-subtle' => '#9d8987',
                     // Faint ink is AA-bound (>= 4.5:1) on the grounds the
-                    // ui paints it onto: hint copy on --bg/--surface,
-                    // ::placeholder ink on --surface-2 and the modal input
-                    // ground (--surface composited at 80 percent over
-                    // --surface-2). The old #5a4a48 sat at 2.39 on --bg as
-                    // a decorative tier; #917d78 clears AA on every painted
-                    // ground (5.15 bg / 4.89 surface / 4.57 surface-2 /
-                    // 4.83 modal composite) and stays strictly below
-                    // --text-subtle. Pinned in tests/TokenContrastTest.php
-                    // [S-themes-01].
+                    // ui paints it onto today: ::placeholder ink on the
+                    // --surface-2 command-palette panel (phlix-ui
+                    // CommandPalette.vue .phlix-cmdk__input::placeholder)
+                    // and empty-state ink on --bg (IndexRail.vue
+                    // .index-rail__btn.is-empty). The --surface and
+                    // modal-input grounds (--surface at 80 percent over
+                    // --surface-2) are DEFENSIVE pins: the ui's hint
+                    // rows there read --text-subtle today and ui
+                    // tokens/contrast.test.ts still declares
+                    // --text-faint WCAG-exempt, so these pins hold the
+                    // floor for the moment that law-sync lands. The old
+                    // #5a4a48 sat at 2.39 on --bg as a decorative tier;
+                    // #917d78 clears every asserted ground (5.15 bg /
+                    // 4.89 surface / 4.57 surface-2 / 4.84 modal
+                    // composite) and stays strictly below
+                    // --text-subtle. Pinned in
+                    // tests/TokenContrastTest.php [S-themes-01 fix1].
                     '--text-faint' => '#917d78',
                     '--text-on-accent' => '#0a0605',
 
