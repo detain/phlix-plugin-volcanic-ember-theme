@@ -8,6 +8,13 @@ change in this repo has a readable home beyond the git log.
 
 ## [Unreleased]
 
+### S-themes-09 — test.yml checkout refs pinned to full SHAs (2026-12-10)
+
+The two `actions/checkout` refs in .github/workflows/test.yml floated on the
+mutable `@v7` tag; both now carry the estate canonical full-SHA pin
+`3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`, matching the six sibling
+theme repos already pinned. Zero behavior change; workflow-only diff.
+
 ## [1.0.0] — 2026-08-07 (`0b572fb`), tagged 2026-11-02
 
 ### Added
