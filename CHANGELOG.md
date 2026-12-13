@@ -7,6 +7,97 @@ sample theme is the reference holder of this history surface — so every later
 change in this repo has a readable home beyond the git log.
 
 ## [Unreleased]
+### S-themes-08 — unified family contrast template on the seven shipped grounds (landed 2026-12-04; forward-recorded 2026-12-12)
+
+Forward record: this landed at commits `3371cc3` (tests/TokenContrastTest.php,
++320/−229) and `c1b1d24` (fix1, +20/−8) on 2026-12-04 with no CHANGELOG entry at the
+time. The family changelog-bank tree `reviews/exec/changelog-bank/phlix-themes/` was
+destroyed by the 2026-12-08 `reviews/` wipe, so the rows below are derived from the
+landed commits and their diffs on disk. Verbatim history honored: this is a new dated
+entry; nothing earlier is rewritten.
+
+Test-only: unified this twin on the family contrast template. The header now states the
+truth — the former "ported from the family reference" provenance comments were untrue
+(each file had in fact drifted into four faint-law generations and two ring shapes); the
+template body IS the family law, generated from the arctic-shape canonical body. The law
+set binds WCAG AA on the seven shipped grounds — the raw elevation stack (--bg,
+--surface, --surface-2, --surface-3), the two glass layers composited source-over the page
+background (--surface-glass, --surface-glass-strong) and the input fill (--surface at 0.8
+alpha over --bg) — iterating every theme in providedThemes() via foreach (indexing
+removed) and pinning the per-theme token census with assertCount (TOKEN_COUNTS, this
+palette 28). Renamed AA_UI_COMPONENT_RATIO to NON_TEXT_RATIO and added INPUT_SURFACE_ALPHA;
+unified the faint-tier law (AA on the full graded+composited ground set AND strictly dimmer
+than --text-subtle), the body/accent-foreground law, and the ring law. Carved-out pairs
+moved to a stated-not-pinned table with an anti-vacuity floor pin (this palette:
+--text-faint on --surface-3 at 4.16) — a value lift that would make a pair pass reddens the
+exclusion test and forces the carve-out to be re-decided instead of silently kept. Added
+the reconciliation line naming phlix-tokens src/css/colors.css and phlix-ui
+src/tokens/contrast.test.ts as third authorities (this file is the PHP-side twin). This
+palette is the family's strictest ring case: it carries the FULL cross-adjacency law —
+every painted focus state clearing 3:1 against every adjacent ground, composited as
+painted — alongside the same-ground law, with NO ring carve-out disclosure, because the
+0.70 accent-ring alpha measures 3.16 worst-adjacency / 3.54 same-ground (src docblock;
+the 0.60 the review suggested measures 2.54 worst-adjacency and was rejected on that
+measurement). That adjacency method itself predates this fold — it landed 2026-10-29 at
+`027a773` (accent-ring alpha 0.50 to 0.70, [M-THEME-VOLCANIC-EMBER-04]) — and S-themes-08
+brought it under the unified template body and stamping rather than introducing it. Zero
+token-value moves (the alpha lift was the earlier committed change; colors are owner-gated
+and none changed here).
+
+#### fix1 — [S-themes-08-r1] MAJOR cure (`c1b1d24`, test-file docblock wording only)
+
+Re-scoped the carve-out justification to truth: a STATED_NOT_PINNED row is either a ground
+the ui does not paint that ink on, or the PAINTED command-palette placeholder pair
+(--text-faint on --surface-2, rendered by phlix-ui src/components/CommandPalette.vue)
+carried KNOWINGLY SUB-AA at an owner-frozen value — debt pending the owner-side token lift
+— never a claim that nothing renders it. This palette ships no --surface-2 faint row, so no
+inline painted-pair mark exists here; its single carve-out (--surface-3, a ground the ui
+does not paint that tier on) keeps its original justification. Zero token-value moves, zero
+src hunks, zero assertion churn; the anti-vacuity pin still reddens if a future owner lift
+ever clears the pair. The corrected wording is identical within the ten table-bearing
+TokenContrastTest.php headers. The [S-themes-08-r2] round landed no commits in this repo
+(bank-prose only; the family landing state remained the fix1 shas).
+
+### S-themes-22 — WCAG 1.4.11 boundary law bound as hairline debt (landed 2026-12-04; forward-recorded 2026-12-12)
+
+Boundary (non-text) contrast fold for card S-themes-22 / finding phlix-themes-031 (Low):
+1.4.11's 3:1 floor for the painted boundary roles is bound as law WITHOUT any token value
+move — palette value lifts are owner-gated (themes-03 posture) — so the measured hairline
+posture is pinned as explicit debt with a drift tripwire. Commits `1ee3c5d` (README.md +22,
+src/VolcanicEmberPlugin.php +13/−1, tests/TokenContrastTest.php +127) and `f0a0f6e` (fix1,
+README +2/−2, test +35/−5).
+
+tests/TokenContrastTest.php gains BOUNDARY_ROLES (--border, --border-strong) and
+BOUNDARY_DEBT, the per-theme/per-ground measured hairline table (14 rows at 2dp: this
+palette's --border #2a1814 sits 1.05..1.19:1 and --border-strong #3a2220 1.10..1.37:1
+against the seven grounds, every pair reproducing the template's own contrast math), plus
+three methods — testBorderRolesMeetNonTextContrastUnlessStatedAsHairlineDebt (each pair
+either meets 3:1 or its documented ratio holds within ±0.02; a lift that clears a floor
+reddens the row and forces its retirement into positive law; both branches assert, so the
+law is never vacuous), testTheBorderTiersFormAStrictLuminanceRamp (--border-subtle <
+--border < --border-strong strictly by relative luminance; --border-subtle #1a0e0c is
+inner-separator decoration, excluded from the ratio law and pinned only by the ramp) and
+testColorBorderMirrorsTheBorderRole (the legacy --color-border alias must keep carrying the
+exact hex the boundary law grades, so a host reading the old name cannot drift). src gains
+the matching hairline-posture docblock over the border group — the bare warm-brown comment
+is replaced by the law pointer (+13/−1); zero hex moves. README.md gains the "Boundary
+contrast posture [S-themes-22]" section — border hexes, measured ranges, and the
+where-the-host-paints-it pointer: phlix-ui sets var(--border) panel/control rules and
+var(--border-strong) card/menu outlines while its static contrast lock
+src/tokens/contrast.test.ts designates --border* decorative and grades no boundary ratio,
+so the theme-side twin owns that floor.
+
+#### fix1 — [S-themes-22-r1] (`f0a0f6e`)
+
+MINOR-1: the README boundary section cited a stale phlix-ui count (77 seats across 55
+files); re-measured at cure time on phlix-ui origin/master f07d5abb23f6 to 68 seats across
+49 files, with the figure and measurement sha stated inline. MINOR-2: carrier-added sprintf
+lines in tests/TokenContrastTest.php exceeded 120 chars; wrapped into multi-line sprintf
+with the format literal split on a midpoint space (byte-identical when concatenated) —
+assertion semantics and numbers untouched. Pre-existing >120 lines (the INFO-1 family)
+deliberately left for their owning step. Zero token-value moves; zero new wire surface; the
+owner lift path is BOUNDARY_DEBT retirement, already wired.
+
 ### S-themes-19 — Dead-alias law, README palette drift guard, lifecycle standard (2026-12-10)
 
 Family test laws ported per S-themes-19. (1) Dead colour-alias law — shipped
